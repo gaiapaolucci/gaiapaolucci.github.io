@@ -1,0 +1,225 @@
+/* ============================================================
+   STYLE.CSS — foglio di stile del sito accademico
+   Puoi cambiare i colori qui sotto in "VARIABILI" e si aggiornerà
+   tutto il sito in automatico. Non serve toccare il resto.
+   ============================================================ */
+
+:root {
+  --colore-testo: #2b2b2b;
+  --colore-testo-chiaro: #6b6b6b;
+  --colore-sfondo: #ffffff;
+  --colore-accento: #7a1f2b;   /* rosso bordeaux, cambialo se vuoi un altro colore */
+  --colore-linea: #e2e2e2;
+  --larghezza-massima: 860px;
+  --font-testo: Georgia, 'Times New Roman', serif;
+  --font-titoli: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--colore-sfondo);
+  color: var(--colore-testo);
+  font-family: var(--font-testo);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.contenitore {
+  max-width: var(--larghezza-massima);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- NAVIGAZIONE ---------- */
+
+nav {
+  border-bottom: 1px solid var(--colore-linea);
+  padding: 22px 0;
+  margin-bottom: 48px;
+}
+
+nav .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+}
+
+nav a {
+  font-family: var(--font-titoli);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--colore-testo);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+nav a:hover,
+nav a.attiva {
+  border-bottom-color: var(--colore-accento);
+}
+
+/* ---------- LAYOUT PRINCIPALE (testo + scheda contatti) ---------- */
+
+main {
+  padding-bottom: 80px;
+}
+
+.griglia {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .griglia {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- INTESTAZIONE / FOTO ---------- */
+
+.foto-profilo {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+h1 {
+  font-family: var(--font-titoli);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.sottotitolo {
+  font-family: var(--font-titoli);
+  font-size: 14px;
+  color: var(--colore-testo-chiaro);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+}
+
+/* ---------- TESTO BIOGRAFICO ---------- */
+
+.bio p {
+  margin: 0 0 18px 0;
+}
+
+.bio a {
+  color: var(--colore-accento);
+  text-decoration: underline;
+  text-decoration-color: var(--colore-linea);
+  text-underline-offset: 3px;
+}
+
+.bio a:hover {
+  text-decoration-color: var(--colore-accento);
+}
+
+/* ---------- SCHEDA LATERALE CONTATTI ---------- */
+
+.scheda-contatti {
+  font-family: var(--font-titoli);
+  font-size: 14px;
+  border-top: 3px solid var(--colore-accento);
+  padding-top: 16px;
+}
+
+.scheda-contatti .nome {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.scheda-contatti .ruolo {
+  color: var(--colore-testo-chiaro);
+  margin-bottom: 2px;
+}
+
+.scheda-contatti .email {
+  margin: 14px 0;
+  word-break: break-word;
+}
+
+.scheda-contatti .email a {
+  color: var(--colore-testo);
+}
+
+.lista-link {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+}
+
+.lista-link li {
+  margin-bottom: 8px;
+}
+
+.lista-link a {
+  color: var(--colore-accento);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.lista-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- SEZIONI DI CONTENUTO (ricerca, pubblicazioni, ecc.) ---------- */
+
+.sezione {
+  margin-top: 44px;
+}
+
+.sezione h2 {
+  font-family: var(--font-titoli);
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--colore-linea);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.voce {
+  margin-bottom: 26px;
+}
+
+.voce .titolo-voce {
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.voce .dettagli-voce {
+  font-family: var(--font-titoli);
+  font-size: 13px;
+  color: var(--colore-testo-chiaro);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.voce .descrizione-voce {
+  color: var(--colore-testo);
+}
+
+/* ---------- PIÈ DI PAGINA ---------- */
+
+footer {
+  border-top: 1px solid var(--colore-linea);
+  padding: 24px 0;
+  font-family: var(--font-titoli);
+  font-size: 12px;
+  color: var(--colore-testo-chiaro);
+}
